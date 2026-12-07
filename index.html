@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Plus | آفاق - اتحاد طلبة كلية تقنية المعلومات • جامعة سرت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- الشريط العلوي والتنقل بين الصفحات -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="brand" data-page="home">
+        <img src="logo.png" alt="شعار اتحاد طلبة كلية تقنية المعلومات" class="brand-logo" />
+        <div class="brand-text-wrap">
+          <div class="brand-title-row">
+            <span class="brand-title">Student Plus</span>
+            <span class="forum-pill">آفاق</span>
+          </div>
+          <span class="brand-sub">اتحاد طلبة كلية تقنية المعلومات • جامعة سرت</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-btn active" data-page="home">الرئيسية</button>
+        <button type="button" class="nav-btn" data-page="ideas-page">المقترحات</button>
+        <button type="button" class="nav-btn" data-page="polls-page">الاستطلاعات</button>
+        <button type="button" class="nav-btn" data-page="about-page">عن آفاق</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- الصفحة 1: الرئيسية -->
+    <section id="page-home" class="page-view active">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="hero-tag">ملتقى ومنصة • آفاق</span>
+          <h1>صوتك يصنع الفارق داخل الكلية</h1>
+          <p>
+            منصة طلابية تفاعلية تابعة لاتحاد طلبة كلية تقنية المعلومات بجامعة سرت، تتيح طرح المقترحات الطلابية والمشاركة في الاستطلاعات الحية بكل وضوح وشفافية.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-go-page="ideas-page">استعراض وإضافة مقترح</button>
+            <button type="button" class="btn-secondary" data-go-page="polls-page">الانتقال إلى الاستطلاعات</button>
+          </div>
+        </div>
+
+        <div class="stats-panel">
+          <div class="stat-box">
+            <span class="stat-num" id="stat-votes">0</span>
+            <span class="stat-label">إجمالي الأصوات المسجلة</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-ideas">0</span>
+            <span class="stat-label">المقترحات المطروحة</span>
+          </div>
+          <div class="stat-box highlight-stat">
+            <span class="stat-num">آفاق</span>
+            <span class="stat-label">متابعة فورية لمبادرات الطلبة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-shortcuts">
+        <div class="card shortcut-card">
+          <h3>صفحة المقترحات والأفكار</h3>
+          <p>اطلع على المقترحات الأربعة الرئيسية، أضف مقترحك الجديد، وصوّت بالتأييد للأفكار الداعمة للبيئة الجامعية.</p>
+          <button type="button" class="btn-primary" data-go-page="ideas-page">فتح صفحة المقترحات</button>
+        </div>
+        <div class="card shortcut-card">
+          <h3>صفحة الاستطلاعات الحية</h3>
+          <p>شارك برأيك في الأسئلة المطروحة مع عرض فوري للنسب والأصوات وإعدادات التبديل والتصفير للمنظمين.</p>
+          <button type="button" class="btn-secondary" data-go-page="polls-page">فتح صفحة الاستطلاعات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الصفحة 2: المقترحات وإضافة فكرة -->
+    <section id="page-ideas-page" class="page-view">
+      <div class="page-banner">
+        <div>
+          <span class="mini-pill">صفحة المقترحات • آفاق</span>
+          <h2>المقترحات والأفكار الطلابية</h2>
+        </div>
+        <button type="button" class="btn-outline" data-go-page="home">العودة للرئيسية</button>
+      </div>
+
+      <div class="ideas-layout">
+        <section class="card">
+          <div class="card-header">
+            <h3>إرسال مقترح جديد</h3>
+          </div>
+          <p class="card-desc">
+            اكتب فكرتك لتطوير الأنشطة والخدمات أو الجوانب الأكاديمية داخل الكلية.
+          </p>
+
+          <form id="suggestion-form" class="form-stack">
+            <div class="form-group">
+              <label for="sug-category">تصنيف المقترح</label>
+              <select id="sug-category" required>
+                <option value="" disabled selected>اختر التصنيف المناسب</option>
+                <option value="أكاديمي وورش">أكاديمي وورش</option>
+                <option value="أنشطة وبطولات">أنشطة وبطولات</option>
+                <option value="خدمات ومرافق">خدمات ومرافق</option>
+                <option value="مبادرات طلابية">مبادرات طلابية</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sug-title">عنوان المقترح</label>
+              <input
+                type="text"
+                id="sug-title"
+                placeholder="مثال: تنظيم هاكاثون برمجي لطلبة الكلية"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sug-author">الاسم أو الصف الدراسي (اختياري)</label>
+              <input
+                type="text"
+                id="sug-author"
+                placeholder="مثال: سنة ثانية أو اتركه فارغاً ليظهر مجهول"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sug-details">تفاصيل المقترح</label>
+              <textarea
+                id="sug-details"
+                rows="4"
+                placeholder="اشرح فكرتك بوضوح وكيف يمكن تطبيقها..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">نشر المقترح</button>
+            <p id="form-feedback" class="feedback-msg"></p>
+          </form>
+        </section>
+
+        <section class="card ideas-section">
+          <div class="card-header">
+            <h3>أبرز المقترحات (4 مقترحات رئيسية)</h3>
+            <span class="section-hint">اضغط على زر التأييد لدعم الفكرة</span>
+          </div>
+          <div id="ideas-list" class="ideas-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- الصفحة 3: الاستطلاعات الحية -->
+    <section id="page-polls-page" class="page-view">
+      <div class="page-banner">
+        <div>
+          <span class="mini-pill">صفحة الاستطلاعات • آفاق</span>
+          <h2>الاستطلاعات الحية المباشرة</h2>
+        </div>
+        <button type="button" class="btn-outline" data-go-page="home">العودة للرئيسية</button>
+      </div>
+
+      <section class="card poll-page-card">
+        <div class="card-header poll-header-flex">
+          <div class="poll-title-group">
+            <span class="badge-live">● مباشر الآن</span>
+            <h3>تصويت الطلبة</h3>
+          </div>
+          <button type="button" id="toggle-admin-btn" class="btn-mini">إعدادات العرض</button>
+        </div>
+
+        <div id="admin-panel" class="admin-panel" style="display: none;">
+          <div class="admin-row">
+            <label for="poll-switcher">اختر السؤال:</label>
+            <select id="poll-switcher"></select>
+          </div>
+          <div class="admin-actions">
+            <button type="button" id="reset-poll-btn" class="btn-reset">تصفير أصوات السؤال الحالي</button>
+          </div>
+        </div>
+
+        <p class="poll-question" id="poll-question"></p>
+        <div id="poll-form" class="poll-options"></div>
+        <button type="button" id="vote-btn" class="btn-primary full-width">تأكيد التصويت</button>
+        <p id="poll-status" class="poll-status"></p>
+      </section>
+    </section>
+
+    <!-- الصفحة 4: عن آفاق والاتحاد -->
+    <section id="page-about-page" class="page-view">
+      <div class="page-banner">
+        <div>
+          <span class="mini-pill">تعريف بالمنصة والملتقى</span>
+          <h2>عن آفاق واتحاد الطلبة</h2>
+        </div>
+        <button type="button" class="btn-outline" data-go-page="home">العودة للرئيسية</button>
+      </div>
+
+      <div class="about-grid">
+        <article class="card">
+          <h3>رؤية منصة Student Plus • آفاق</h3>
+          <p class="about-text">
+            تهدف منصة <strong>Student Plus</strong> ضمن إطار <strong>آفاق</strong> إلى توفير قناة تفاعلية مباشرة بين طلبة كلية تقنية المعلومات بجامعة سرت واتحاد الطلبة، لجمع الأفكار البنّاءة وقياس الآراء حول الأنشطة والخدمات والمبادرات الطلابية.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>التنظيم والحقوق</h3>
+          <p class="about-text">
+            تُدار هذه المبادرة تحت إشراف <strong>اتحاد طلبة كلية تقنية المعلومات — جامعة سرت</strong>، مع تصميم وتطوير <strong>منصور ابوخطوه</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل وحقوق النشر -->
+  <footer class="footer">
+    <div class="container footer-box">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="شعار اتحاد طلبة كلية تقنية المعلومات" class="footer-logo" />
+          <div class="footer-brand-text">
+            <div class="footer-title-row">
+              <strong>Student Plus</strong>
+              <span class="footer-pill">آفاق</span>
+            </div>
+            <p>منصة المقترحات والاستطلاعات الطلابية — اتحاد طلبة كلية تقنية المعلومات، جامعة سرت</p>
+          </div>
+        </div>
+
+        <div class="footer-credits">
+          <div class="credit-item">
+            <span class="credit-label">تصميم وتطوير</span>
+            <strong class="credit-value">منصور ابوخطوه</strong>
+          </div>
+          <div class="credit-item">
+            <span class="credit-label">الجهة المنظمة</span>
+            <strong class="credit-value">اتحاد طلبة كلية تقنية المعلومات</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright-text">
+          جميع الحقوق محفوظة © 2026 — <strong>اتحاد طلبة كلية تقنية المعلومات، جامعة سرت</strong>
+        </p>
+        <span class="footer-subnote">تصميم وتطوير: <strong>منصور ابوخطوه</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
